@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitZone — Original 3D Fitness Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#home" class="logo">Fit<span>Zone</span></a>
+    <nav aria-label="Main Navigation">
+      <a href="#home">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#pricing">Membership</a>
+      <a href="#join">Join</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="api-pill" id="backendBadge">Checking API...</span>
+      <a href="#join" class="nav-btn">Join Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="tag"><span></span> ORIGINAL FITZONE + 3D + LIVE BACKEND</div>
+        <h1>BUILD YOUR <strong>STRONGEST</strong> SELF.</h1>
+        <p>
+          Classic FitZone layout upgraded with interactive CSS 3D depth on the hero pass,
+          coach cards, and pricing tiers — connected to a Node.js backend API where adding a
+          trainer updates the UI immediately.
+        </p>
+        <div class="hero-buttons">
+          <a href="#pricing" class="primary-btn">Choose Plan -></a>
+          <a href="#programs" class="outline-btn">Explore Programs</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>5K+</strong><span>Members</span></div>
+          <div><strong id="trainerCountStat">12+</strong><span>Trainers</span></div>
+          <div><strong>10</strong><span>Years</span></div>
+        </div>
+      </div>
+
+      <div class="scene-3d-wrap">
+        <div class="card-3d" id="hero3dCard">
+          <div class="card-3d-top">
+            <span class="card-3d-badge">3D LIVE CARD</span>
+            <span class="card-3d-tier">FITZONE PASS</span>
+          </div>
+          <div class="hero-image-3d">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1000&q=85" alt="FitZone workout" />
+          </div>
+          <div class="image-card">
+            <span class="pulse">●</span>
+            <div>
+              <strong>TRAIN HARD</strong>
+              <small>Move cursor to tilt in 3D</small>
+            </div>
+          </div>
+          <div class="card-3d-controls">
+            <button type="button" class="mini-btn" id="toggleSpinBtn">Pause Spin</button>
+            <button type="button" class="mini-btn" id="reset3dBtn">Reset Tilt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <span>STRENGTH</span><b>✦</b>
+      <span>DISCIPLINE</span><b>✦</b>
+      <span>FITNESS</span><b>✦</b>
+      <span>POWER</span><b>✦</b>
+      <span>CONSISTENCY</span>
+    </div>
+
+    <section class="section programs" id="programs">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow">WHAT WE OFFER</span>
+          <h2>TRAIN WITH <em>PURPOSE.</em></h2>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter programs">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="strength">Strength</button>
+          <button type="button" class="filter-btn" data-filter="cardio">HIIT</button>
+          <button type="button" class="filter-btn" data-filter="mobility">Mobility</button>
+        </div>
+      </div>
+      <div class="program-grid" id="programGrid"></div>
+    </section>
+
+    <section class="section trainers" id="trainers">
+      <div class="center-heading">
+        <span class="eyebrow">MEET THE TEAM</span>
+        <h2>EXPERTS WHO <em>MOVE YOU.</em></h2>
+        <p class="sub-note">Add a trainer below — it saves to the backend and appears immediately above.</p>
+      </div>
+
+      <div class="trainer-grid" id="trainerGrid"></div>
+
+      <form class="add-trainer-box" id="addTrainerForm">
+        <h3>Add Trainer (Instant Live Add)</h3>
+        <div class="trainer-form-row">
+          <input type="text" name="name" placeholder="Trainer Name (e.g. Rohan Deshmukh)" required />
+          <input type="text" name="role" placeholder="Specialty (e.g. STRENGTH COACH)" required />
+          <input type="url" name="image" placeholder="Photo URL (optional)" />
+          <button type="submit" class="primary-btn">+ Add Trainer</button>
+        </div>
+        <p class="form-status" id="trainerStatus">Ready to add trainer.</p>
+      </form>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="center-heading">
+        <span class="eyebrow">MEMBERSHIP</span>
+        <h2>CHOOSE YOUR <em>PLAN.</em></h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card tilt-card">
+          <span class="plan">STARTER</span>
+          <h3>₹999 <small>/ month</small></h3>
+          <p>For beginners starting their fitness journey.</p>
+          <ul>
+            <li>✓ Gym access</li>
+            <li>✓ Basic equipment</li>
+            <li>✓ Locker access</li>
+            <li>✓ 2 group classes</li>
+          </ul>
+          <button type="button" class="select-plan-btn" data-plan="STARTER (₹999/mo)">Choose Plan</button>
+        </div>
+        <div class="price-card popular tilt-card">
+          <div class="popular-label">MOST POPULAR</div>
+          <span class="plan">PRO</span>
+          <h3>₹1,999 <small>/ month</small></h3>
+          <p>For members ready to train consistently.</p>
+          <ul>
+            <li>✓ Unlimited gym access</li>
+            <li>✓ All group classes</li>
+            <li>✓ Personal workout plan</li>
+            <li>✓ Diet guidance</li>
+          </ul>
+          <button type="button" class="select-plan-btn" data-plan="PRO (₹1,999/mo)">Choose Plan</button>
+        </div>
+        <div class="price-card tilt-card">
+          <span class="plan">ELITE</span>
+          <h3>₹3,499 <small>/ month</small></h3>
+          <p>For serious athletes focused on results.</p>
+          <ul>
+            <li>✓ Everything in Pro</li>
+            <li>✓ Personal trainer</li>
+            <li>✓ Custom nutrition plan</li>
+            <li>✓ Progress tracking</li>
+          </ul>
+          <button type="button" class="select-plan-btn" data-plan="ELITE (₹3,499/mo)">Choose Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="join">
+      <div class="cta-wrap">
+        <div>
+          <span class="eyebrow">BACKEND API</span>
+          <h2>YOUR STRONGEST <em>CHAPTER</em> STARTS TODAY.</h2>
+          <p>
+            Submits to <code>POST /api/memberships</code> and persists in
+            <code>backend/data/memberships.json</code>. Falls back to <code>localStorage</code> if offline.
+          </p>
+        </div>
+        <form class="join-form" id="joinForm">
+          <h3>Join FitZone</h3>
+          <label>Full Name<input type="text" name="name" placeholder="Your name" required /></label>
+          <label>Phone Number<input type="tel" name="phone" placeholder="+91 98765 43210" required /></label>
+          <label>Plan
+            <select name="plan" id="planSelect" required>
+              <option value="STARTER (₹999/mo)">STARTER — ₹999/mo</option>
+              <option value="PRO (₹1,999/mo)" selected>PRO — ₹1,999/mo</option>
+              <option value="ELITE (₹3,499/mo)">ELITE — ₹3,499/mo</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn full-btn">Join Now -></button>
+          <p class="form-status" id="joinStatus">Ready to submit.</p>
+          <div class="members-box" id="membersBox" hidden>
+            <div class="members-head">
+              <h4>Saved Memberships</h4>
+              <button type="button" class="mini-btn" id="refreshBtn">Refresh</button>
+            </div>
+            <ul id="membersList"></ul>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <a href="#home" class="logo">Fit<span>Zone</span></a>
+        <p>Strong body. Strong mind. Stronger you.</p>
+      </div>
+      <div class="footer-column">
+        <h4>QUICK LINKS</h4>
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#pricing">Membership</a>
+      </div>
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <p>+91 98765 43210</p>
+        <p>hello@fitzone.example</p>
+        <p>Maharashtra, India</p>
+      </div>
+      <div class="footer-column">
+        <h4>HOURS</h4>
+        <p>Mon-Fri: 5:30 AM - 11 PM</p>
+        <p>Sat: 6 AM - 10 PM</p>
+        <p>Sun: 7 AM - 8 PM</p>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> FitZone. All Rights Reserved.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
